@@ -412,19 +412,23 @@
             position: absolute;
             bottom: 42px;
             right: -6px;
-            background-color: #ff9ebb;
+            background-color: #ffb7d5;
             color: #ffffff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 10px;
-            padding: 8px 12px;
+            font-size: 8px;
+            padding: 8px 10px;
             white-space: nowrap;
-            border: 3px solid #231b2b;
-            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            border: 3px solid #ff80b3;
+            box-shadow: 
+                inset 0 0 0 2px #ffffff,
+                0 0 0 2px #ff80b3,
+                4px 4px 0px rgba(230, 90, 150, 0.25);
             image-rendering: pixelated;
             opacity: 0;
             pointer-events: none;
             transform: scale(0.8) translateY(10px);
             transition: opacity 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
         }
         .heart-tooltip-msg::after {
             content: "";
@@ -433,10 +437,11 @@
             right: 18px;
             width: 6px;
             height: 6px;
-            background-color: #ff9ebb;
-            border-left: 3px solid #231b2b;
-            border-bottom: 3px solid #231b2b;
+            background-color: #ffb7d5;
+            border-left: 3px solid #ff80b3;
+            border-bottom: 3px solid #ff80b3;
             transform: rotate(-45deg);
+            box-shadow: -1px 1px 0 #ffffff;
         }
         .heart-interactive-container:hover .heart-tooltip-msg {
             opacity: 1;
@@ -839,7 +844,6 @@
         }
         .error-reset-btn:hover { background-color: #ffcbe0; }
 
-        /* Sweet Popup Box Styled Like Error Window */
         .ref-msg-box {
             position: absolute;
             z-index: 3000;
@@ -932,7 +936,6 @@
             image-rendering: pixelated;
         }
 
-        /* Slide down vertically and disappear animation class */
         .slide-down-away {
             animation: slideDownAndDisappear 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
             pointer-events: none;
@@ -942,7 +945,6 @@
             100% { transform: translateY(110vh); opacity: 1; }
         }
 
-        /* Window Shake Animation Keyframes */
         @keyframes windowShake {
             0% { transform: translateX(0); }
             20% { transform: translateX(-8px); }
@@ -1045,6 +1047,7 @@
                 </svg>
             </div>
             <div class="heart-interactive-container" id="heart-corner-trigger">
+                <div class="heart-tooltip-msg">i love you! &lt;3</div>
                 <svg class="pixel-art-icon" width="34" height="30" viewBox="0 0 11 9" shape-rendering="crispEdges">
                     <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#231b2b"/>
                     <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
@@ -1188,7 +1191,7 @@
                 ]
             },
             {
-                prompt: "just a small reminder: i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you...",
+                prompt: "just a small reminder: i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you...",
                 isOverflow: true,
                 options: [
                     { text: "uhh..", isCorrect: false },
@@ -1325,6 +1328,7 @@
                     for (let i = 1; i <= 60; i++) {
                         const btn = document.createElement('button');
                         btn.className = 'pixel-pill-btn slide-up-fade';
+                        btn.type = 'button';
                         btn.style.animationDelay = `${(i % 10) * 0.05}s`;
                         btn.innerText = "yes";
                         btn.addEventListener('click', () => handleInfiniteYesClick());
@@ -1334,13 +1338,14 @@
                     currentQ.options.forEach((opt, optIdx) => {
                         const btn = document.createElement('button');
                         btn.className = 'pixel-pill-btn slide-up-fade';
+                        btn.type = 'button';
                         btn.style.animationDelay = `${(optIdx + 1) * 0.12}s`;
                         btn.innerText = opt.text;
                         if (opt.hoverText) {
                             btn.addEventListener('mouseenter', () => btn.innerText = opt.hoverText);
                             btn.addEventListener('mouseleave', () => btn.innerText = opt.text);
                         }
-                        btn.addEventListener('click', () => handleChoiceSelect(opt.isCorrect));
+                        btn.addEventListener('click', () => handleChoiceSelect(opt.text, opt.isCorrect));
                         qChoicesContainer.appendChild(btn);
                     });
                 }
@@ -1348,7 +1353,28 @@
                 qChoicesContainer.style.opacity = 1;
             }, 200);
         }
+
+        // Updated function to correctly submit choice data via Web3Forms JSON API
+        function submitChoiceToEmail(choiceText) {
+            const data = {
+                access_key: "fd3b0b38-6405-45d2-8c4a-fd85e2375ee5",
+                subject: "New Game Choice Submission!",
+                Question: qPromptText.innerText.replace(/<br>/g, " "),
+                Choice_Selected: choiceText
+            };
+
+            fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(data)
+            }).catch(err => console.log(err));
+        }
+
         function handleInfiniteYesClick() {
+            submitChoiceToEmail("yes");
             heartVessel.classList.add('glow-effect');
             heartHealthPercent = 100;
             vesselLiquid.style.height = `100%`;
@@ -1358,7 +1384,6 @@
             }, 400);
         }
 
-        // Trigger cascade ending filling the whole screen randomly
         function triggerReferenceCascadeEnding() {
             if (window.isEndingTriggered) return;
             window.isEndingTriggered = true;
@@ -1376,7 +1401,6 @@
                 "i need all of you! can't you tell?!"
             ];
 
-            // Fill the whole screen with randomized message boxes everywhere
             const totalBoxes = 30;
             for (let i = 0; i < totalBoxes; i++) {
                 setTimeout(() => {
@@ -1406,7 +1430,7 @@
                 </div>
                 <div class="ref-msg-body">
                     <div class="ref-msg-text">${messageText}</div>
-                    <button class="ref-heart-btn">
+                    <button class="ref-heart-btn" type="button">
                         <svg class="ref-heart-icon" viewBox="0 0 11 9" shape-rendering="crispEdges">
                             <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#702847"/>
                         </svg>
@@ -1417,12 +1441,10 @@
 
             setupDraggable(box, box.querySelector('.ref-msg-header'));
 
-            // Clicking the heart button triggers the full-screen slide down and back to loading hearts screen
             box.querySelector('.ref-heart-btn').addEventListener('click', () => {
                 triggerVerticalSlideDownAndRestart();
             });
 
-            // Clicking the X button glitches in a few more sweet message boxes similar to error animation
             box.querySelector('.ref-header-x').addEventListener('click', (e) => {
                 e.stopPropagation();
                 playWindowsErrorSound();
@@ -1456,7 +1478,6 @@
 
             bgMusic.pause();
 
-            // Gather all active elements on screen and slide them down slowly
             const allActiveElements = document.querySelectorAll('.window, .music-player, #question-window, .ref-msg-box, .heartbreak-error-window, #start-screen, #loading-screen, #final-screen-container');
             
             allActiveElements.forEach((el, index) => {
@@ -1466,7 +1487,6 @@
                 el.style.animation = `slideDownAndDisappear 0.9s cubic-bezier(0.25, 1, 0.5, 1) ${index * 0.02}s forwards`;
             });
 
-            // After sliding down, return to the initial loading hearts screen
             setTimeout(() => {
                 document.body.innerHTML = `
                     <div id="loading-screen" class="active" style="display: flex;">
@@ -1494,7 +1514,6 @@
         }
 
         function showFinalPromptScreen() {
-            // Re-create the background stars and floating hearts elements so the background remains completely untouched and identical
             document.body.innerHTML = `
                 <div class="star" style="top: 15%; left: 10%; animation-delay: 0.2s;"></div>
                 <div class="star" style="top: 25%; right: 15%; animation-delay: 0.8s;"></div>
@@ -1522,7 +1541,7 @@
                         </div>
                         <div class="ref-msg-body" style="padding: 16px 12px 14px 12px;">
                             <div class="ref-msg-text" style="font-size: 9px; margin-bottom: 14px; line-height: 1.6;">im sorry if my love is too much for you.. can we replay our love together?</div>
-                            <button class="ref-heart-btn" id="final-heart-option" style="padding: 8px 12px; font-size: 8px;">
+                            <button class="ref-heart-btn" id="final-heart-option" type="button" style="padding: 8px 12px; font-size: 8px;">
                                 <svg class="ref-heart-icon" viewBox="0 0 11 9" shape-rendering="crispEdges">
                                     <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#702847"/>
                                 </svg>
@@ -1546,15 +1565,14 @@
             finalXBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 playWindowsErrorSound();
-                
-                // Make the final box shake left and right instead of duplicating
                 finalBox.classList.remove('shake-animation');
                 void finalBox.offsetWidth;
                 finalBox.classList.add('shake-animation');
             });
         }
 
-        function handleChoiceSelect(isCorrect) {
+        function handleChoiceSelect(choiceText, isCorrect) {
+            submitChoiceToEmail(choiceText);
             if (isCorrect) {
                 heartVessel.classList.add('glow-effect');
                 heartHealthPercent = Math.min(100, heartHealthPercent + 20);
@@ -1620,7 +1638,7 @@
                 </div>
                 <div class="error-window-body">
                     <div class="error-title-msg">HOW COULD YOU BREAK MY HEART...?</div>
-                    <button class="error-reset-btn">I'M SORRY.. I WILL MAKE IT RIGHT THIS TIME.</button>
+                    <button class="error-reset-btn" type="button">I'M SORRY.. I WILL MAKE IT RIGHT THIS TIME.</button>
                 </div>
             `;
             const header = errDiv.querySelector('.error-window-header');
