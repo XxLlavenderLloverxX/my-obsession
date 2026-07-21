@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my game for youuu<3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+        body {
+            font-family: 'Press Start 2P', monospace;
+            height: 100vh;
+            background: linear-gradient(to bottom, #b39ddb, #ffc2d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+        .star {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ffffff;
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            z-index: 1;
+            opacity: 0.8;
+            animation: twinkle 2s infinite ease-in-out alternate;
+        }
+        @keyframes twinkle {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+        .floating-heart {
+            position: absolute;
+            z-index: 1;
+            width: 5px;
+            height: 5px;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow:
+                5px 0 #ff9ebb, 10px 0 #ff9ebb, 20px 0 #ff9ebb, 25px 0 #ff9ebb,
+                0px 5px #ff9ebb, 5px 5px #ffffff, 10px 5px #ff9ebb, 15px 5px #ff9ebb, 20px 5px #ff9ebb, 25px 5px #ff9ebb, 30px 5px #ff9ebb,
+                0px 10px #ff9ebb, 5px 10px #ff9ebb, 10px 10px #ff9ebb, 15px 10px #ff9ebb, 20px 10px #ff9ebb, 25px 10px #ff9ebb, 30px 10px #ff9ebb,
+                5px 15px #ff9ebb, 10px 15px #ff9ebb, 15px 15px #ff9ebb, 20px 15px #ff9ebb, 25px 15px #ff9ebb,
+                10px 20px #ff9ebb, 15px 20px #ff9ebb, 20px 20px #ff9ebb,
+                15px 25px #ff9ebb;
+            animation: floatUpward 11s infinite linear;
+        }
+        @keyframes floatUpward {
+            0% { transform: translateY(110vh) translateX(0) scale(var(--scale, 1)); opacity: 0; }
+            10% { opacity: 0.75; }
+            90% { opacity: 0.75; }
+            100% { transform: translateY(-20vh) translateX(var(--sway, 20px)) scale(var(--scale, 1)); opacity: 0; }
+        }
+        #start-screen {
+            display: flex;
+            z-index: 3;
+            cursor: pointer;
+            transform: scale(0);
+            transform-origin: center;
+            animation: popOpenEnvelope 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .envelope-bounce-wrapper {
+            animation: bounce 1.5s infinite alternate ease-in-out;
+        }
+        @keyframes popOpenEnvelope {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pixel-envelope {
+            position: relative;
+            width: 180px;
+            height: 125px;
+            background-color: #fffdf0; 
+            border: 6px solid #e5829d; 
+            box-shadow: 0 8px 0px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .pixel-envelope::before, .pixel-envelope::after {
+            content: "";
+            position: absolute;
+            background-color: #ded9ca; 
+        }
+        .pixel-envelope::before {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0% 0%, 50% 55%, 100% 0%, 100% 6%, 50% 61%, 0% 6%);
+        }
+        .pixel-envelope::after {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0% 100%, 50% 50%, 100% 100%, 100% 94%, 50% 44%, 0% 94%);
+        }
+        .envelope-heart-seal {
+            position: relative;
+            z-index: 2;
+            width: 55px;
+            height: 55px;
+            filter: drop-shadow(0px 3px 0px rgba(0,0,0,0.1));
+            transition: transform 0.2s ease;
+        }
+        #start-screen:hover .envelope-heart-seal { transform: scale(1.1); }
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+        .window {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 540px; 
+            background-color: #fbf5ff; 
+            margin: 10px;
+            border: 6px solid #b282e6;
+            box-shadow: 8px 12px 0px rgba(0, 0, 0, 0.12);
+            image-rendering: pixelated;
+            display: none; 
+            transform: scale(0);
+            transform-origin: center;
+            cursor: default;
+        }
+        .window.pop-open {
+            display: block;
+            animation: popOpenWindow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .window.shrink-away {
+            animation: shrinkClose 0.3s ease-in forwards !important;
+        }
+        @keyframes popOpenWindow {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shrinkClose {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        .window-header {
+            background: linear-gradient(to bottom, #ebd5ff 0%, #d8b4fe 100%);
+            border-bottom: 4px solid #b282e6;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+            font-size: 10px;
+            cursor: move;
+        }
+        .header-hearts {
+            display: flex;
+            gap: 8px;
+            font-size: 14px;
+            color: #b282e6;
+            filter: drop-shadow(0 0 2px rgba(178, 130, 230, 0.4));
+        }
+        .close-btn {
+            color: #b282e6;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 2px;
+            text-shadow: 0 0 2px rgba(178, 130, 230, 0.4);
+        }
+        .close-btn:hover { color: #8e51d9; }
+        .window-body {
+            padding: 50px 30px; 
+            text-align: center;
+            background-color: #fcf8ff;
+            cursor: default;
+        }
+        .window-title {
+            font-size: 18px; 
+            color: #9253db; 
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(178, 130, 230, 0.25);
+        }
+        .options-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px; 
+            height: 70px; 
+            position: relative;
+        }
+        .pixel-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            padding: 14px 28px;
+            background-color: #ffffff;
+            border: 4px solid #b282e6;
+            outline: none;
+            position: relative;
+            box-shadow: 2px 4px 0px rgba(178, 130, 230, 0.3);
+            color: #9253db; 
+            cursor: pointer;
+            transition: transform 0.15s ease-out, opacity 0.2s ease, background-color 0.2s;
+        }
+        .pixel-btn:hover { background-color: #f7edff; }
+        .hidden-envelope { transform: scale(0) !important; opacity: 0 !important; pointer-events: none; transition: transform 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045), opacity 0.3s ease; }
+        #loading-screen {
+            display: none;
+            z-index: 4;
+            gap: 20px; 
+            align-items: center;
+            justify-content: center;
+        }
+        #loading-screen.active {
+            display: flex;
+            animation: popOpenWindow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .loading-heart-svg {
+            width: 70px;   
+            height: 64px;  
+            animation: heartWave 1.4s infinite ease-in-out;
+        }
+        .loading-heart-svg:nth-child(2) { animation-delay: 0.3s; } 
+        .loading-heart-svg:nth-child(3) { animation-delay: 0.6s; }
+        @keyframes heartWave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-24px); } 
+        }
+        .music-player {
+            position: absolute;
+            z-index: 2;
+            width: 442px;
+            background-color: #ffffff;
+            box-shadow: 
+                0 -4px 0 0 #231b2b, 0 4px 0 0 #231b2b, -4px 0 0 0 #231b2b, 4px 0 0 0 #231b2b,
+                6px 10px 0px #231b2b;
+            display: none;
+            flex-direction: column;
+            transform-origin: top left;
+            cursor: default;
+        }
+        .music-player.pop-open {
+            display: flex;
+            animation: popOpenWindow 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .music-player.slide-to-corner {
+            animation: slideAndShrinkToCorner 1.0s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            z-index: 10;
+        }
+        .music-player.is-shunk-mode {
+            transform: scale(0.62) !important;
+            position: fixed !important;
+            top: 24px !important;
+            left: 24px !important;
+            margin: 0 !important;
+            z-index: 10;
+        }
+        @keyframes slideAndShrinkToCorner {
+            0% {
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                top: 24px;
+                left: 24px;
+                transform: translate(0, 0) scale(0.62);
+                opacity: 1;
+            }
+        }
+        .pixel-clouds-container {
+            position: absolute;
+            top: -34px;
+            left: 12px;
+            z-index: 5;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+        }
+        .retro-tab {
+            border: 4px solid #231b2b;
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif; 
+            font-size: 11px;
+            font-weight: bold;
+            color: #231b2b;
+            box-shadow: inset -2px 2px 0px rgba(255,255,255,0.4);
+        }
+        .retro-tab.pink-tab { background-color: #e59ec2; width: 68px; height: 34px; }
+        .retro-tab.blue-tab { background-color: #b2caff; width: 54px; height: 26px; }
+        .player-header {
+            height: 38px;
+            background-color: #e59ec2; 
+            border-bottom: 4px solid #231b2b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 14px;
+            padding-right: 14px;
+            gap: 8px;
+            cursor: default;
+        }
+        .player-header-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: #231b2b;
+        }
+        .player-header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .header-circle {
+            width: 16px;
+            height: 16px;
+            border: 4px solid #231b2b;
+            border-radius: 50%;
+            background-color: #ffffff;
+            cursor: pointer;
+        }
+        .header-circle:hover { background-color: #fff0f5; }
+        .header-circle.pink { background-color: #e59ec2; }
+        .player-section-top {
+            padding: 28px 20px 20px 20px;
+            border-bottom: 4px solid #231b2b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .progress-bar-pixelated {
+            width: 100%;
+            height: 22px;
+            background-color: #ffffff;
+            box-shadow: 
+                0 -4px 0 0 #231b2b, 0 4px 0 0 #231b2b, -4px 0 0 0 #231b2b, 4px 0 0 0 #231b2b,
+                inset 0 4px 0 rgba(0,0,0,0.05);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            image-rendering: pixelated;
+        }
+        .progress-fill-pixelated {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to bottom, #ffcde0 0%, #e59ec2 100%);
+            border-radius: 8px 0 0 8px;
+            border-right: 4px solid #231b2b;
+            transition: width 0.1s linear;
+        }
+        .player-section-bottom {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center; 
+            height: 72px;
+            position: relative;
+        }
+        .control-group-center { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+        }
+        .smooth-vector-icon {
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .smooth-vector-icon:hover { transform: scale(1.1); }
+        .play-pause-btn-pixel {
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .heart-interactive-container {
+            position: absolute;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        .heart-interactive-container .pixel-art-icon { image-rendering: pixelated; }
+        .heart-tooltip-msg {
+            position: absolute;
+            bottom: 42px;
+            right: -6px;
+            background-color: #ff9ebb;
+            color: #ffffff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            padding: 8px 12px;
+            white-space: nowrap;
+            border: 3px solid #231b2b;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            image-rendering: pixelated;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8) translateY(10px);
+            transition: opacity 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .heart-tooltip-msg::after {
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            right: 18px;
+            width: 6px;
+            height: 6px;
+            background-color: #ff9ebb;
+            border-left: 3px solid #231b2b;
+            border-bottom: 3px solid #231b2b;
+            transform: rotate(-45deg);
+        }
+        .heart-interactive-container:hover .heart-tooltip-msg {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            animation: miniMessageBounce 0.6s infinite alternate ease-in-out;
+        }
+        @keyframes miniMessageBounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+        #question-window {
+            display: none;
+            position: absolute;
+            z-index: 5;
+            width: 500px; 
+            min-height: 420px; 
+            background-color: #fce4ec; 
+            border: 6px solid #e5829d;
+            box-shadow: 
+                0 -4px 0 0 #ffb1db, 0 4px 0 0 #ffb1db, -4px 0 0 0 #ffb1db, 4px 0 0 0 #ffb1db,
+                8px 12px 0px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: scale(1);
+            image-rendering: pixelated;
+            cursor: default;
+        }
+        #question-window.fade-in {
+            display: block;
+            animation: popOpenWindow 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .q-window-header {
+            background: linear-gradient(to bottom, #d1b3ff 0%, #c299ff 100%);
+            border-bottom: 4px solid #e5829d;
+            box-shadow: inset 0px 3px 0px rgba(255, 255, 255, 0.6);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+        .heart-vessel-wrapper {
+            position: relative;
+            width: 40px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: happyPulse 1.2s infinite ease-in-out alternate;
+            transition: filter 0.3s ease;
+        }
+        @keyframes happyPulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.12); }
+        }
+        .heart-vessel-wrapper.glow-effect {
+            animation: heartGlowAnim 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes heartGlowAnim {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px #fff); }
+            50% { transform: scale(1.35); filter: drop-shadow(0 0 12px #ff4d6d) drop-shadow(0 0 20px #ffffff); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 2px #fff); }
+        }
+        .vessel-pixel-heart {
+            position: relative;
+            width: 36px;
+            height: 30px;
+            image-rendering: pixelated;
+        }
+        .heart-liquid-box {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #383a42; 
+            clip-path: polygon(
+                18% 0%, 42% 0%, 50% 16%, 58% 0%, 82% 0%, 
+                100% 20%, 100% 48%, 50% 100%, 0% 48%, 0% 20%
+            );
+        }
+        .heart-liquid-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #d90429 0%, #ff4d6d 70%, #ff85a1 100%);
+            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .heart-liquid-fill::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 4px;
+            width: 6px;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        .vessel-outline-frame {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 40px;
+            height: 34px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .q-header-title {
+            font-size: 9px;
+            color: #ffffff;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+        }
+        .q-inner-frame {
+            position: relative;
+            margin: 18px;
+            border: 4px solid #b2caff; 
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 22px 18px;
+            cursor: default;
+            height: 325px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: #e5829d #ffe6f0;
+        }
+        .q-inner-frame::-webkit-scrollbar {
+            width: 6px;
+        }
+        .q-inner-frame::-webkit-scrollbar-track {
+            background: #ffe6f0;
+        }
+        .q-inner-frame::-webkit-scrollbar-thumb {
+            background-color: #e5829d;
+            border-radius: 4px;
+        }
+        .rain-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+            display: none;
+        }
+        .rain-container.active {
+            display: block;
+        }
+        .falling-mini-heart {
+            position: absolute;
+            top: -20px;
+            width: 16px;
+            height: 14px;
+            background-color: #ff85a1;
+            clip-path: polygon(20% 0%, 50% 30%, 80% 0%, 100% 20%, 80% 50%, 50% 100%, 20% 50%, 0% 20%);
+            opacity: 0.85;
+            animation: rainFall linear infinite;
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .falling-mini-heart:hover {
+            transform: scale(1.6) rotate(15deg);
+            filter: drop-shadow(0 0 6px #ff4d6d);
+        }
+        @keyframes rainFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(380px) rotate(360deg); opacity: 0; }
+        }
+        .catch-counter-badge {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background-color: #ffe6f0;
+            border: 2px solid #e5829d;
+            padding: 4px 8px;
+            font-size: 7px;
+            color: #a6294a;
+            z-index: 10;
+            display: none;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+        .catch-counter-badge.active {
+            display: block;
+        }
+        .q-title-text {
+            font-size: 11px;
+            color: #ff8ab3;
+            text-align: center;
+            line-height: 2.2;
+            word-break: break-word;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 0px #ffe6f0;
+            transition: opacity 0.2s ease;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+        .q-choices-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 400px;
+            align-items: center;
+            transition: opacity 0.2s ease;
+            position: relative;
+            z-index: 3;
+            margin-top: 0;
+            padding-bottom: 12px;
+        }
+        .pixel-pill-btn {
+            width: 100%;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            line-height: 1.6;
+            padding: 14px 12px;
+            background-color: #e5829d; 
+            color: #ffffff;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 
+                0 -3px 0 0 #a6294a, 0 3px 0 0 #a6294a, -3px 0 0 0 #a6294a, 3px 0 0 0 #a6294a,
+                2px 4px 0px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+        .pixel-pill-btn:hover {
+            background-color: #ff9ebb;
+            transform: translateY(-2px);
+        }
+        .pixel-pill-btn.slide-up-fade {
+            animation: slideUpFadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes slideUpFadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .q-deco-ring {
+            position: absolute;
+            top: -26px;
+            left: -32px;
+            width: 110px;
+            height: 42px;
+            border: 5px solid #f6d155; 
+            border-radius: 50%;
+            transform: rotate(-22deg);
+            pointer-events: none;
+            opacity: 0.95;
+            z-index: 10;
+        }
+        .q-deco-star1 {
+            position: absolute;
+            top: 14px;
+            left: 12px;
+            width: 10px;
+            height: 10px;
+            background: #e5829d;
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .q-deco-star2 {
+            position: absolute;
+            bottom: 14px;
+            right: 12px;
+            width: 12px;
+            height: 12px;
+            background: #b2caff;
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .q-deco-star3 {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            width: 9px;
+            height: 9px;
+            background: #e5829d;
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .q-deco-star4 {
+            position: absolute;
+            bottom: 45px;
+            left: 20px;
+            width: 11px;
+            height: 11px;
+            background: #f6d155;
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .q-deco-star5 {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            width: 8px;
+            height: 8px;
+            background: #b2caff;
+            clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+            pointer-events: none;
+            z-index: 4;
+        }
+        .heartbreak-error-window {
+            position: absolute;
+            z-index: 1000;
+            width: 400px;
+            background-color: #ffb7d5;
+            padding: 4px;
+            border: 3px solid #ff80b3;
+            box-shadow: 
+                inset 0 0 0 3px #ffffff,
+                0 0 0 3px #ff80b3,
+                6px 8px 0px rgba(230, 90, 150, 0.25);
+            image-rendering: pixelated;
+            cursor: default;
+            opacity: 0;
+            animation: errorPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes errorPopIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .error-window-header {
+            background-color: #ffb7d5;
+            padding: 6px 8px 10px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+        .error-header-title {
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 
+                -2px -2px 0 #ff80b3, 2px -2px 0 #ff80b3,
+                -2px 2px 0 #ff80b3, 2px 2px 0 #ff80b3;
+        }
+        .error-close-x {
+            width: 22px;
+            height: 22px;
+            background-color: #ffb7d5;
+            border: 2px solid #ff80b3;
+            box-shadow: inset 0 0 0 2px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff80b3;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .error-close-x:hover { background-color: #ffcbe0; }
+        .error-window-body {
+            background-color: #ffffff;
+            border: 3px solid #ff80b3;
+            padding: 30px 18px 22px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: default;
+        }
+        .error-title-msg {
+            font-size: 12px;
+            color: #702847;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .error-reset-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #702847;
+            line-height: 1.6;
+            padding: 12px 16px;
+            background-color: #ffb7d5;
+            border: 3px solid #ff80b3;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 2px #ffffff;
+            max-width: 300px;
+            transition: background-color 0.15s;
+        }
+        .error-reset-btn:hover { background-color: #ffcbe0; }
+
+        /* Sweet Popup Box Styled Like Error Window */
+        .ref-msg-box {
+            position: absolute;
+            z-index: 3000;
+            width: 420px;
+            background-color: #ffb7d5;
+            padding: 4px;
+            border: 3px solid #ff80b3;
+            box-shadow: 
+                inset 0 0 0 3px #ffffff,
+                0 0 0 3px #ff80b3,
+                6px 8px 0px rgba(230, 90, 150, 0.25);
+            image-rendering: pixelated;
+            cursor: default;
+            opacity: 0;
+            transform: scale(0);
+            animation: errorPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .ref-msg-header {
+            background-color: #ffb7d5;
+            padding: 6px 8px 10px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+        }
+        .ref-header-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 
+                -2px -2px 0 #ff80b3, 2px -2px 0 #ff80b3,
+                -2px 2px 0 #ff80b3, 2px 2px 0 #ff80b3;
+        }
+        .ref-header-x {
+            width: 22px;
+            height: 22px;
+            background-color: #ffb7d5;
+            border: 2px solid #ff80b3;
+            box-shadow: inset 0 0 0 2px #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff80b3;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .ref-header-x:hover { background-color: #ffcbe0; }
+        .ref-msg-body {
+            background-color: #ffffff;
+            border: 3px solid #ff80b3;
+            padding: 26px 18px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .ref-msg-text {
+            font-size: 11px;
+            color: #702847;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        .ref-heart-btn {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 9px;
+            color: #702847;
+            line-height: 1.6;
+            padding: 12px 16px;
+            background-color: #ffb7d5;
+            border: 3px solid #ff80b3;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 2px #ffffff;
+            transition: background-color 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .ref-heart-btn:hover { background-color: #ffcbe0; }
+        .ref-heart-icon {
+            width: 14px;
+            height: 12px;
+            image-rendering: pixelated;
+        }
+
+        /* Slide down vertically and disappear animation class */
+        .slide-down-away {
+            animation: slideDownAndDisappear 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+            pointer-events: none;
+        }
+        @keyframes slideDownAndDisappear {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(110vh); opacity: 1; }
+        }
+
+        /* Window Shake Animation Keyframes */
+        @keyframes windowShake {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+            100% { transform: translateX(0); }
+        }
+        .shake-animation {
+            animation: windowShake 0.4s ease-in-out !important;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music"></audio>
+    <div class="star" style="top: 15%; left: 10%; animation-delay: 0.2s;"></div>
+    <div class="star" style="top: 25%; right: 15%; animation-delay: 0.8s;"></div>
+    <div class="star" style="top: 70%; left: 20%; animation-delay: 0.5s;"></div>
+    <div class="star" style="top: 80%; right: 25%; animation-delay: 1.1s;"></div>
+    <div class="star" style="top: 45%; left: 80%; animation-delay: 1.4s;"></div>
+    <div class="floating-heart" style="left: 3%;  --sway: 30px;  --scale: 0.8;  animation-delay: 0s;   animation-duration: 8s;"></div>
+    <div class="floating-heart" style="left: 15%; --sway: -25px; --scale: 1.1;  animation-delay: 2s;   animation-duration: 10s;"></div>
+    <div class="floating-heart" style="left: 28%; --sway: 35px;  --scale: 0.9;  animation-delay: 4s;   animation-duration: 12s;"></div>
+    <div class="floating-heart" style="left: 40%; --sway: -30px; --scale: 1.25; animation-delay: 1s;   animation-duration: 9.5s;"></div>
+    <div class="floating-heart" style="left: 55%; --sway: 20px;  --scale: 1.0;  animation-delay: 5.5s; animation-duration: 11s;"></div>
+    <div class="floating-heart" style="left: 68%; --sway: -35px; --scale: 1.15; animation-delay: 3s;   animation-duration: 10.5s;"></div>
+    <div class="floating-heart" style="left: 80%; --sway: 25px;  --scale: 0.85; animation-delay: 6s;   animation-duration: 8.5s;"></div>
+    <div class="floating-heart" style="left: 92%; --sway: -20px; --scale: 1.2;  animation-delay: 2.5s; animation-duration: 12.5s;"></div>
+    <div id="start-screen">
+        <div class="envelope-bounce-wrapper">
+            <div class="pixel-envelope">
+                <svg class="envelope-heart-seal" viewBox="0 0 11 10" shape-rendering="crispEdges">
+                    <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#e5829d"/>
+                    <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h9v3h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+                    <path d="M2 2h1v1h-1zM7 2h1v1h-1z" fill="#ffffff"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <div class="window" id="game-window">
+        <div class="window-header">
+            <div class="header-hearts">♥ ♥ ♡</div>
+            <div class="close-btn" id="btn-close">X</div>
+        </div>
+        <div class="window-body">
+            <div class="window-title">hm.. start game..? -3-</div>
+            <div class="options-container">
+                <button class="pixel-btn" id="btn-yes">YES!!</button>
+                <button class="pixel-btn" id="btn-no">NO..</button>
+            </div>
+        </div>
+    </div>
+    <div id="loading-screen">
+        <svg class="loading-heart-svg" viewBox="0 0 11 9" shape-rendering="crispEdges">
+            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#a6294a"/>
+            <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+            <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+        </svg>
+        <svg class="loading-heart-svg" viewBox="0 0 11 9" shape-rendering="crispEdges">
+            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#a6294a"/>
+            <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+            <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+        </svg>
+        <svg class="loading-heart-svg" viewBox="0 0 11 9" shape-rendering="crispEdges">
+            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#a6294a"/>
+            <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+            <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+        </svg>
+    </div>
+    <div class="music-player" id="music-window">
+        <div class="pixel-clouds-container">
+            <div class="retro-tab pink-tab">(≧∇≦)</div>
+            <div class="retro-tab blue-tab">(¬_¬")</div>
+        </div>
+        <div class="player-header" id="music-player-header">
+            <span class="player-header-title">wanna play some music? ;3</span>
+            <div class="player-header-right">
+                <div class="header-circle" id="btn-corner-trigger"></div>
+                <div class="header-circle pink" id="btn-reset-pink"></div>
+            </div>
+        </div>
+        <div class="player-section-top">
+            <div class="progress-bar-pixelated">
+                <div class="progress-fill-pixelated" id="progress-fill"></div>
+            </div>
+        </div>
+        <div class="player-section-bottom">
+            <div class="control-group-center">
+                <svg class="smooth-vector-icon" id="btn-prev" width="16" height="16" viewBox="0 0 16 16">
+                    <path d="M 3 2 L 5 2 L 5 14 L 3 14 Z M 13 2 L 6 8 L 13 14 Z" fill="#231b2b" stroke="#231b2b" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <button class="play-pause-btn-pixel" id="media-play-trigger">
+                    <svg class="smooth-vector-icon" width="46" height="46" viewBox="0 0 46 46">
+                        <circle cx="23" cy="23" r="20" fill="#f5e6fa" stroke="#231b2b" stroke-width="4"/>
+                        <path id="play-icon-shape" d="M 18 14 L 32 23 L 18 32 Z" fill="#231b2b" stroke="#231b2b" stroke-width="1" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <svg class="smooth-vector-icon" id="btn-next" width="16" height="16" viewBox="0 0 16 16">
+                    <path d="M 3 2 L 10 8 L 3 14 Z M 11 2 L 13 2 L 13 14 L 11 14 Z" fill="#231b2b" stroke="#231b2b" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="heart-interactive-container" id="heart-corner-trigger">
+                <svg class="pixel-art-icon" width="34" height="30" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                    <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#231b2b"/>
+                    <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+                    <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <div id="question-window">
+        <div class="q-deco-ring"></div>
+        <div class="q-window-header" id="q-window-header">
+            <div class="heart-vessel-wrapper" id="heart-vessel">
+                <div class="vessel-pixel-heart">
+                    <div class="heart-liquid-box">
+                        <div class="heart-liquid-fill" id="vessel-liquid"></div>
+                    </div>
+                </div>
+                <svg class="vessel-outline-frame" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                    <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#231b2b"/>
+                </svg>
+            </div>
+            <span class="q-header-title">LOVE FOR YOUU</span>
+        </div>
+        <div class="q-inner-frame">
+            <div class="catch-counter-badge" id="catch-badge">Caught: 0/10</div>
+            <div class="rain-container" id="rain-bg"></div>
+            <div class="q-deco-star1"></div>
+            <div class="q-deco-star2"></div>
+            <div class="q-deco-star3"></div>
+            <div class="q-deco-star4"></div>
+            <div class="q-deco-star5"></div>
+            <div class="q-title-text" id="q-prompt-text">
+                you officially about to jump right into my heart ♡<br>what do you do?
+            </div>
+            <div class="q-choices-grid" id="q-choices-container"></div>
+        </div>
+    </div>
+    <script>
+        const startScreen = document.getElementById('start-screen');
+        const gameWindow = document.getElementById('game-window');
+        const loadingScreen = document.getElementById('loading-screen');
+        const musicWindow = document.getElementById('music-window');
+        const musicPlayerHeader = document.getElementById('music-player-header');
+        const questionWindow = document.getElementById('question-window');
+        const qWindowHeader = document.getElementById('q-window-header');
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const btnClose = document.getElementById('btn-close');
+        const mediaPlayTrigger = document.getElementById('media-play-trigger');
+        const playIconShape = document.getElementById('play-icon-shape');
+        const bgMusic = document.getElementById('bg-music');
+        const btnResetPink = document.getElementById('btn-reset-pink');
+        const btnCornerTrigger = document.getElementById('btn-corner-trigger');
+        const heartCornerTrigger = document.getElementById('heart-corner-trigger');
+        const progressFill = document.getElementById('progress-fill');
+        const btnNext = document.getElementById('btn-next');
+        const btnPrev = document.getElementById('btn-prev');
+        const heartVessel = document.getElementById('heart-vessel');
+        const vesselLiquid = document.getElementById('vessel-liquid');
+        const qPromptText = document.getElementById('q-prompt-text');
+        const qChoicesContainer = document.getElementById('q-choices-container');
+        const rainBg = document.getElementById('rain-bg');
+        const catchBadge = document.getElementById('catch-badge');
+        let audioCtx = null;
+        let isCatchMiniGameActive = false;
+        let caughtHeartsCount = 0;
+        const requiredHeartsToCatch = 10;
+        let highestGlobalZIndex = 3000;
+
+        function playWindowsErrorSound() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc1.type = 'sawtooth';
+                osc2.type = 'square';
+                osc1.frequency.setValueAtTime(150, now);
+                osc1.frequency.exponentialRampToValueAtTime(80, now + 0.25);
+                osc2.frequency.setValueAtTime(300, now);
+                osc2.frequency.exponentialRampToValueAtTime(160, now + 0.25);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.3);
+                osc2.stop(now + 0.3);
+            } catch (e) {}
+        }
+        const playlist = [
+            "https://www.dropbox.com/scl/fi/vi7tiar26k86pin5pdfct/loveli-lori-ovg-love-for-you-Official-Audio.mp3?rlkey=esuqdtcxl6qynj5aw9o2t2bik&st=j39qt63m&dl=1",
+            "https://www.dropbox.com/scl/fi/um62s3rw9gctuywj7y6l4/I-Wanna-Be-Yours.mp3?rlkey=s0t5bjy4p0r3wthg549qu40jp&st=emzbut12&dl=1",
+            "https://www.dropbox.com/scl/fi/lwc0hsf3ohe6f7g4egnw5/Sunsetz-Cigarettes-After-Sex.mp3?rlkey=x6ip9sfpw81ziuc3kbx5040vp&st=i6lxty4e&dl=1",
+            "https://www.dropbox.com/scl/fi/s9wkrb9hhske0vtcww8qk/The-Greatest-Showman-Cast-Rewrite-The-Stars-Official-Audio.mp3?rlkey=702s6m2xxctpvlaa50yn6h9b0&st=x7q9kehg&dl=1",
+            "https://www.dropbox.com/scl/fi/6019dvjmk0ngnmp638knd/The-Neighbourhood-Sweater-Weather-Lyrics.mp3?rlkey=rfjem9ui32bsweqfhqcbhwwjp&st=u9cbzcnj&dl=1",
+            "https://www.dropbox.com/scl/fi/cuj15c4pbqa25dlo6xhqj/Lauv-I-Like-Me-Better-Official-Audio.mp3?rlkey=rcov3xdpm8f86gnj4jwm5ndrt&st=fd3z0tbj&dl=1",
+            "https://www.dropbox.com/scl/fi/4ewk7ukew3wv8zrjlwlci/Apocalypse-Cigarettes-After-Sex.mp3?rlkey=woln9a6w4k7plgwtcn1opzrmo&st=yn5z2lmi&dl=1",
+            "https://www.dropbox.com/scl/fi/ty4h2oyfjhn3ap5ceoo1u/Arctic-Monkeys-Do-I-Wanna-Know_-Official-Video.mp3?rlkey=tgpluuxbm6ln1v32amllgup6a&st=8zqkobyf&dl=1",
+            "https://www.dropbox.com/scl/fi/toikwyu74rqesnkd7zy2k/End-of-the-Night-Sped-Up.mp3?rlkey=9ci9utvnhghqjwgq9qljpyhth&st=caftyv2r&dl=1",
+            "https://www.dropbox.com/scl/fi/3e4b20rvxgqrk5u5445nq/3-Strikes.mp3?rlkey=vq3wmafoa4mxdpmuh8cpal4ai&st=7jnjtoun&dl=1",
+            "https://www.dropbox.com/scl/fi/demrtvdjzrah0g336sg0z/Arctic-Monkeys-Why-d-You-Only-Call-Me-When-You-re-High_.mp3?rlkey=ey6gc5cnt7390c3t4bb3xx0ne&st=zxwkglsc&dl=1"
+        ];
+        let currentTrackIndex = 0;
+        bgMusic.src = playlist[currentTrackIndex];
+        let clickCount = 0;
+        const maxClicks = 5; 
+        let currentQuestionIndex = 0;
+        let heartHealthPercent = 100;
+        const questionsData = [
+            {
+                prompt: "you officially about to jump right into my heart ♡<br>what do you do?",
+                isOverflow: false,
+                options: [
+                    { text: "hehe sound like fun!~", isCorrect: true },
+                    { text: "sorry no, im a coward..", hoverText: "i already know =-=", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "oh aren't you just a bundle of joy<3 did you know that you're an absolute cutie?~",
+                isOverflow: false,
+                options: [
+                    { text: "oh shut uppp", isCorrect: false },
+                    { text: "nahh you're the cutie!", isCorrect: true },
+                    { text: "am i really? highly doubt that.", isCorrect: false },
+                    { text: "fuck off. im not.", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "pfft so if i tell you to shut the fuck up. will you shut your mouth?",
+                isOverflow: false,
+                options: [
+                    { text: "i will do anything for you like the good puppy i am~", isCorrect: true },
+                    { text: "you shut the fuck up!", isCorrect: false },
+                    { text: "why would you tell me to shut up.. meanie.", isCorrect: false },
+                    { text: "no.", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "just a small reminder: i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you, i love you...",
+                isOverflow: true,
+                options: [
+                    { text: "uhh..", isCorrect: false },
+                    { text: "is that right..?", isCorrect: false },
+                    { text: "uhm that seem way too much for me..", isCorrect: false },
+                    { text: "of course i love you too hun bun ♡", isCorrect: true }
+                ]
+            },
+            {
+                prompt: "oh look! it seem to be raining hearts!! aw would you catch my heart? ~",
+                isOverflow: false,
+                isRainQuestion: true,
+                options: [
+                    { text: "of course, my love~", isCorrect: true },
+                    { text: "ew no that's too gay for me.", isCorrect: false },
+                    { text: "depend. would you?", isCorrect: false },
+                    { text: "nah too much work.", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "aw thank you, my love!~ you just soo mine and only mine. no one else deserve you, y'know? only i can be yours. isn't that right, baby..?",
+                isOverflow: false,
+                options: [
+                    { text: "im all yours. always.", isCorrect: true },
+                    { text: "isn't that a bit extreme..?", isCorrect: false },
+                    { text: "why should we care abt others?", isCorrect: false },
+                    { text: "fuck you.", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "it's just not fair! others get to see you.. and feel you.. wish you were here with me. don't you as well?",
+                isOverflow: false,
+                options: [
+                    { text: "...i'm sorry..", isCorrect: false },
+                    { text: "i'm always here with you no matter what. promise.", isCorrect: true },
+                    { text: "stop overreacting.", isCorrect: false },
+                    { text: "that's a dumb mindset.", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "it just.. you make me the happiest just by your presence in my life.. i have never been happier really! do you.. feel the same too?",
+                isOverflow: false,
+                options: [
+                    { text: "that's just cringe. ew.", isCorrect: false },
+                    { text: "omg will you shut up!", isCorrect: false },
+                    { text: "of course baby.. how could i not?", isCorrect: true },
+                    { text: "haha well duh who wouldn't be happy w my presence!", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "i want nothing more than your happiness.. i would quite literally do anything to stay by your side forever. please i just love you too much.",
+                isOverflow: false,
+                options: [
+                    { text: "uh i don't know..", isCorrect: false },
+                    { text: "huh who tf even are you??", isCorrect: false },
+                    { text: "please stay away from me..", isCorrect: false },
+                    { text: "you mean so much to me as well..", isCorrect: true }
+                ]
+            },
+            {
+                prompt: "please i need you to promise me you will stay with me forever.. never leave me ever please, i need you! i need your attention! i need all of you just to myself alone. promise me.",
+                isOverflow: false,
+                options: [
+                    { text: "im forever yours and wouldn't wish to be even one second apart from you.", isCorrect: true },
+                    { text: "you're sick.", isCorrect: false },
+                    { text: "isn't that abit too much?", isCorrect: false },
+                    { text: "you're scaring me lady..", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "please please please pay attention to me! i need you to be mine, promise you will never look at other girls, promise to never leave me, promise that you will love me alone forever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever and ever...",
+                isOverflow: true,
+                options: [
+                    { text: "are you okay??", isCorrect: false },
+                    { text: "wtf is wrong with you..", isCorrect: false },
+                    { text: "i promise. i love you.", isCorrect: true },
+                    { text: "god im tired of you!", isCorrect: false }
+                ]
+            },
+            {
+                prompt: "..do you really love me...?",
+                isOverflow: true,
+                isInfiniteYes: true,
+                options: []
+            }
+        ];
+        function initRainAnimation() {
+            rainBg.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'falling-mini-heart';
+                drop.style.left = `${Math.random() * 100}%`;
+                drop.style.animationDuration = `${1.5 + Math.random() * 2}s`;
+                drop.style.animationDelay = `${Math.random() * 2}s`;
+                
+                drop.addEventListener('mouseenter', () => {
+                    if (isCatchMiniGameActive && !drop.dataset.caught) {
+                        drop.dataset.caught = "true";
+                        caughtHeartsCount++;
+                        catchBadge.innerText = `Caught: ${caughtHeartsCount}/${requiredHeartsToCatch}`;
+                        drop.style.opacity = '0';
+                        drop.style.transform = 'scale(2)';
+                        setTimeout(() => {
+                            drop.style.left = `${Math.random() * 100}%`;
+                            drop.dataset.caught = "";
+                            drop.style.opacity = '0.85';
+                            drop.style.transform = 'scale(1)';
+                        }, 300);
+                        if (caughtHeartsCount >= requiredHeartsToCatch) {
+                            finishCatchMiniGame();
+                        }
+                    }
+                });
+                rainBg.appendChild(drop);
+            }
+        }
+        initRainAnimation();
+        function renderQuestion(index) {
+            const currentQ = questionsData[index];
+            qPromptText.style.opacity = 0;
+            qChoicesContainer.style.opacity = 0;
+            setTimeout(() => {
+                document.querySelector('.q-inner-frame').scrollTop = 0;
+
+                qPromptText.innerHTML = currentQ.prompt;
+                if (currentQ.isRainQuestion) {
+                    rainBg.classList.add('active');
+                } else if (!isCatchMiniGameActive) {
+                    rainBg.classList.remove('active');
+                }
+                qChoicesContainer.innerHTML = '';
+                
+                if (currentQ.isInfiniteYes) {
+                    for (let i = 1; i <= 60; i++) {
+                        const btn = document.createElement('button');
+                        btn.className = 'pixel-pill-btn slide-up-fade';
+                        btn.style.animationDelay = `${(i % 10) * 0.05}s`;
+                        btn.innerText = "yes";
+                        btn.addEventListener('click', () => handleInfiniteYesClick());
+                        qChoicesContainer.appendChild(btn);
+                    }
+                } else {
+                    currentQ.options.forEach((opt, optIdx) => {
+                        const btn = document.createElement('button');
+                        btn.className = 'pixel-pill-btn slide-up-fade';
+                        btn.style.animationDelay = `${(optIdx + 1) * 0.12}s`;
+                        btn.innerText = opt.text;
+                        if (opt.hoverText) {
+                            btn.addEventListener('mouseenter', () => btn.innerText = opt.hoverText);
+                            btn.addEventListener('mouseleave', () => btn.innerText = opt.text);
+                        }
+                        btn.addEventListener('click', () => handleChoiceSelect(opt.isCorrect));
+                        qChoicesContainer.appendChild(btn);
+                    });
+                }
+                qPromptText.style.opacity = 1;
+                qChoicesContainer.style.opacity = 1;
+            }, 200);
+        }
+        function handleInfiniteYesClick() {
+            heartVessel.classList.add('glow-effect');
+            heartHealthPercent = 100;
+            vesselLiquid.style.height = `100%`;
+            setTimeout(() => {
+                heartVessel.classList.remove('glow-effect');
+                triggerReferenceCascadeEnding();
+            }, 400);
+        }
+
+        // Trigger cascade ending filling the whole screen randomly
+        function triggerReferenceCascadeEnding() {
+            if (window.isEndingTriggered) return;
+            window.isEndingTriggered = true;
+
+            const messages = [
+                "you're mine. all mine.",
+                "your attention belong to me alone.",
+                "please touch me..",
+                "i love you, i love you, i love you, i love you!",
+                "you own me. i belong to you.",
+                "Wish you were here with me..",
+                "forever and ever...hehe",
+                "only mine ♡ aren't you?",
+                "stay with me forever..please?",
+                "i need all of you! can't you tell?!"
+            ];
+
+            // Fill the whole screen with randomized message boxes everywhere
+            const totalBoxes = 30;
+            for (let i = 0; i < totalBoxes; i++) {
+                setTimeout(() => {
+                    const posX = Math.random() * (window.innerWidth - 440);
+                    const posY = Math.random() * (window.innerHeight - 200);
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    createReferenceMessageWindow(posX, posY, randomMsg);
+                }, i * 35);
+            }
+        }
+
+        function createReferenceMessageWindow(posX, posY, messageText) {
+            const box = document.createElement('div');
+            box.className = 'ref-msg-box';
+            box.style.left = `${posX}px`;
+            box.style.top = `${posY}px`;
+
+            box.innerHTML = `
+                <div class="ref-msg-header" id="ref-header-${Math.random()}">
+                    <div class="ref-header-left">
+                        <svg width="11" height="9" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#ffffff"/>
+                        </svg>
+                        <span>Message to you</span>
+                    </div>
+                    <div class="ref-header-x">x</div>
+                </div>
+                <div class="ref-msg-body">
+                    <div class="ref-msg-text">${messageText}</div>
+                    <button class="ref-heart-btn">
+                        <svg class="ref-heart-icon" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#702847"/>
+                        </svg>
+                        <span>forever</span>
+                    </button>
+                </div>
+            `;
+
+            setupDraggable(box, box.querySelector('.ref-msg-header'));
+
+            // Clicking the heart button triggers the full-screen slide down and back to loading hearts screen
+            box.querySelector('.ref-heart-btn').addEventListener('click', () => {
+                triggerVerticalSlideDownAndRestart();
+            });
+
+            // Clicking the X button glitches in a few more sweet message boxes similar to error animation
+            box.querySelector('.ref-header-x').addEventListener('click', (e) => {
+                e.stopPropagation();
+                playWindowsErrorSound();
+                const rect = box.getBoundingClientRect();
+                const extraMessages = [
+                    "you can never escape my love~",
+                    "stay right here with me forever ♡",
+                    "i need your attention..",
+                    "you belong only to me! godamit!"
+                ];
+                for (let k = 0; k < 3; k++) {
+                    setTimeout(() => {
+                        const offsetX = (Math.random() - 0.5) * 180;
+                        const offsetY = (Math.random() - 0.5) * 180;
+                        const newMsg = extraMessages[Math.floor(Math.random() * extraMessages.length)];
+                        createReferenceMessageWindow(
+                            Math.max(10, Math.min(window.innerWidth - 440, rect.left + offsetX)),
+                            Math.max(10, Math.min(window.innerHeight - 200, rect.top + offsetY)),
+                            newMsg
+                        );
+                    }, k * 80);
+                }
+            });
+
+            document.body.appendChild(box);
+        }
+
+        function triggerVerticalSlideDownAndRestart() {
+            if (window.isRestarting) return;
+            window.isRestarting = true;
+
+            bgMusic.pause();
+
+            // Gather all active elements on screen and slide them down slowly
+            const allActiveElements = document.querySelectorAll('.window, .music-player, #question-window, .ref-msg-box, .heartbreak-error-window, #start-screen, #loading-screen, #final-screen-container');
+            
+            allActiveElements.forEach((el, index) => {
+                el.style.zIndex = '9999';
+                el.style.animation = 'none';
+                void el.offsetWidth;
+                el.style.animation = `slideDownAndDisappear 0.9s cubic-bezier(0.25, 1, 0.5, 1) ${index * 0.02}s forwards`;
+            });
+
+            // After sliding down, return to the initial loading hearts screen
+            setTimeout(() => {
+                document.body.innerHTML = `
+                    <div id="loading-screen" class="active" style="display: flex;">
+                        <svg class="loading-heart-svg" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#a6294a"/>
+                            <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+                            <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+                        </svg>
+                        <svg class="loading-heart-svg" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#a6294a"/>
+                            <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+                            <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+                        </svg>
+                        <svg class="loading-heart-svg" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                            <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#a6294a"/>
+                            <path d="M2 1h2v1h-2zM7 1h2v1h-2zM1 2h4v1h-4zM6 2h4v1h-4zM1 3h9v2h-9zM2 5h7v1h-7zM3 6h5v1h-5zM4 7h3v1h-3z" fill="#ff9ebb"/>
+                            <path d="M2 2h1v1h-1z" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                `;
+                setTimeout(() => {
+                    showFinalPromptScreen();
+                }, 3000);
+            }, 1000);
+        }
+
+        function showFinalPromptScreen() {
+            // Re-create the background stars and floating hearts elements so the background remains completely untouched and identical
+            document.body.innerHTML = `
+                <div class="star" style="top: 15%; left: 10%; animation-delay: 0.2s;"></div>
+                <div class="star" style="top: 25%; right: 15%; animation-delay: 0.8s;"></div>
+                <div class="star" style="top: 70%; left: 20%; animation-delay: 0.5s;"></div>
+                <div class="star" style="top: 80%; right: 25%; animation-delay: 1.1s;"></div>
+                <div class="star" style="top: 45%; left: 80%; animation-delay: 1.4s;"></div>
+                <div class="floating-heart" style="left: 3%;  --sway: 30px;  --scale: 0.8;  animation-delay: 0s;   animation-duration: 8s;"></div>
+                <div class="floating-heart" style="left: 15%; --sway: -25px; --scale: 1.1;  animation-delay: 2s;   animation-duration: 10s;"></div>
+                <div class="floating-heart" style="left: 28%; --sway: 35px;  --scale: 0.9;  animation-delay: 4s;   animation-duration: 12s;"></div>
+                <div class="floating-heart" style="left: 40%; --sway: -30px; --scale: 1.25; animation-delay: 1s;   animation-duration: 9.5s;"></div>
+                <div class="floating-heart" style="left: 55%; --sway: 20px;  --scale: 1.0;  animation-delay: 5.5s; animation-duration: 11s;"></div>
+                <div class="floating-heart" style="left: 68%; --sway: -35px; --scale: 1.15; animation-delay: 3s;   animation-duration: 10.5s;"></div>
+                <div class="floating-heart" style="left: 80%; --sway: 25px;  --scale: 0.85; animation-delay: 6s;   animation-duration: 8.5s;"></div>
+                <div class="floating-heart" style="left: 92%; --sway: -20px; --scale: 1.2;  animation-delay: 2.5s; animation-duration: 12.5s;"></div>
+                <div id="final-screen-container" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; z-index: 10000; pointer-events: none;">
+                    <div class="ref-msg-box" id="final-box" style="position: relative; opacity: 1; transform: scale(1); width: 340px; pointer-events: auto;">
+                        <div class="ref-msg-header" id="final-header">
+                            <div class="ref-header-left">
+                                <svg width="11" height="9" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                                    <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#ffffff"/>
+                                </svg>
+                                <span>Note</span>
+                            </div>
+                            <div class="ref-header-x" id="final-x-btn">x</div>
+                        </div>
+                        <div class="ref-msg-body" style="padding: 16px 12px 14px 12px;">
+                            <div class="ref-msg-text" style="font-size: 9px; margin-bottom: 14px; line-height: 1.6;">im sorry if my love is too much for you.. can we replay our love together?</div>
+                            <button class="ref-heart-btn" id="final-heart-option" style="padding: 8px 12px; font-size: 8px;">
+                                <svg class="ref-heart-icon" viewBox="0 0 11 9" shape-rendering="crispEdges">
+                                    <path d="M2 0h2v1h-2zM7 0h2v1h-2zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM0 2h1v3h-1zM5 2h1v1h-1zM10 2h1v3h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM7 7h1v1h-1zM4 8h3v1h-3z" fill="#702847"/>
+                                </svg>
+                                <span>♥</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const finalBox = document.getElementById('final-box');
+            const finalHeartBtn = document.getElementById('final-heart-option');
+            const finalXBtn = document.getElementById('final-x-btn');
+
+            setupDraggable(finalBox, document.getElementById('final-header'));
+
+            finalHeartBtn.addEventListener('click', () => {
+                location.reload();
+            });
+
+            finalXBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                playWindowsErrorSound();
+                
+                // Make the final box shake left and right instead of duplicating
+                finalBox.classList.remove('shake-animation');
+                void finalBox.offsetWidth;
+                finalBox.classList.add('shake-animation');
+            });
+        }
+
+        function handleChoiceSelect(isCorrect) {
+            if (isCorrect) {
+                heartVessel.classList.add('glow-effect');
+                heartHealthPercent = Math.min(100, heartHealthPercent + 20);
+                vesselLiquid.style.height = `${heartHealthPercent}%`;
+                setTimeout(() => {
+                    heartVessel.classList.remove('glow-effect');
+                    if (currentQuestionIndex === 4) {
+                        startCatchMiniGame();
+                    } else {
+                        advanceQuestion();
+                    }
+                }, 700);
+            } else {
+                heartHealthPercent = Math.max(0, heartHealthPercent - 20);
+                vesselLiquid.style.height = `${heartHealthPercent}%`;
+                if (heartHealthPercent <= 0) {
+                    setTimeout(() => triggerBrokenHeartCascade(), 500);
+                } else {
+                    if (currentQuestionIndex === 4) {
+                        startCatchMiniGame();
+                    } else {
+                        setTimeout(() => advanceQuestion(), 400);
+                    }
+                }
+            }
+        }
+        function startCatchMiniGame() {
+            isCatchMiniGameActive = true;
+            caughtHeartsCount = 0;
+            qPromptText.style.opacity = 0;
+            qChoicesContainer.style.opacity = 0;
+            setTimeout(() => {
+                qPromptText.innerHTML = "";
+                qChoicesContainer.innerHTML = "";
+                rainBg.classList.add('active');
+                catchBadge.innerText = `Caught: 0/${requiredHeartsToCatch}`;
+                catchBadge.classList.add('active');
+            }, 200);
+        }
+        function finishCatchMiniGame() {
+            isCatchMiniGameActive = false;
+            catchBadge.classList.remove('active');
+            rainBg.classList.remove('active');
+            currentQuestionIndex++;
+            renderQuestion(currentQuestionIndex);
+        }
+        function advanceQuestion() {
+            if (currentQuestionIndex < questionsData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion(currentQuestionIndex);
+            } 
+        }
+        function createErrorWindow(posX, posY) {
+            playWindowsErrorSound();
+            const errDiv = document.createElement('div');
+            errDiv.className = 'heartbreak-error-window';
+            errDiv.style.left = `${posX}px`;
+            errDiv.style.top = `${posY}px`;
+            errDiv.innerHTML = `
+                <div class="error-window-header">
+                    <span class="error-header-title">ERROR</span>
+                    <div class="error-close-x">x</div>
+                </div>
+                <div class="error-window-body">
+                    <div class="error-title-msg">HOW COULD YOU BREAK MY HEART...?</div>
+                    <button class="error-reset-btn">I'M SORRY.. I WILL MAKE IT RIGHT THIS TIME.</button>
+                </div>
+            `;
+            const header = errDiv.querySelector('.error-window-header');
+            setupDraggable(errDiv, header);
+            errDiv.querySelector('.error-reset-btn').addEventListener('click', () => location.reload());
+            errDiv.querySelector('.error-close-x').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const rect = errDiv.getBoundingClientRect();
+                for (let k = 0; k < 2; k++) {
+                    setTimeout(() => {
+                        const offsetX = (Math.random() - 0.5) * 140;
+                        const offsetY = (Math.random() - 0.5) * 140;
+                        createErrorWindow(rect.left + offsetX, rect.top + offsetY);
+                    }, k * 100);
+                }
+            });
+            document.body.appendChild(errDiv);
+        }
+        function triggerBrokenHeartCascade() {
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+            updatePlayPauseIcon(true);
+            const totalErrors = 15;
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const radius = Math.min(window.innerWidth, window.innerHeight) * 0.35;
+            for (let i = 0; i < totalErrors; i++) {
+                setTimeout(() => {
+                    const angle = i * 1.6;
+                    const currentRadius = (i / totalErrors) * radius;
+                    const posX = centerX + currentRadius * Math.cos(angle) - 180;
+                    const posY = centerY + currentRadius * Math.sin(angle) - 100;
+                    createErrorWindow(posX, posY);
+                }, i * 200);
+            }
+        }
+        function setupDraggable(windowEl, headerHandle) {
+            let drgIsDragging = false, drgOffsetX = 0, drgOffsetY = 0;
+            headerHandle.addEventListener('mousedown', (e) => {
+                if (e.target.classList.contains('error-close-x') || e.target.classList.contains('header-circle') || e.target.classList.contains('ref-header-x') || e.target.closest('.error-window-body') || e.target.closest('.ref-msg-body') || e.target.closest('.window-body')) return;
+                drgIsDragging = true;
+                const rect = windowEl.getBoundingClientRect();
+                drgOffsetX = e.clientX - rect.left;
+                drgOffsetY = e.clientY - rect.top;
+                windowEl.style.position = 'absolute';
+                windowEl.style.margin = '0';
+                windowEl.style.zIndex = (++highestGlobalZIndex).toString();
+                headerHandle.style.cursor = 'grabbing';
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (drgIsDragging) {
+                    windowEl.style.left = (e.clientX - drgOffsetX) + 'px';
+                    windowEl.style.top = (e.clientY - drgOffsetY) + 'px';
+                }
+            });
+            document.addEventListener('mouseup', () => {
+                if (drgIsDragging) {
+                    drgIsDragging = false;
+                    headerHandle.style.cursor = 'move';
+                }
+            });
+        }
+        setupDraggable(gameWindow, document.querySelector('.window-header'));
+        startScreen.addEventListener('click', () => {
+            startScreen.classList.add('hidden-envelope');
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                gameWindow.classList.add('pop-open');
+            }, 300);
+        });
+        btnClose.addEventListener('click', () => location.reload());
+        btnNo.addEventListener('click', () => {
+            if (clickCount >= maxClicks) return;
+            clickCount++;
+            const currentScale = 1 - (clickCount / maxClicks);
+            if (currentScale <= 0) {
+                btnNo.style.transform = `scale(0)`;
+                btnNo.style.opacity = `0`;
+                btnNo.style.pointerEvents = `none`;
+                const yesRect = btnYes.getBoundingClientRect();
+                const noRect = btnNo.getBoundingClientRect();
+                btnYes.style.transform = `translateX(${(noRect.left + noRect.width / 2) - (yesRect.left + yesRect.width / 2)}px)`;
+            } else {
+                btnNo.style.transform = `scale(${currentScale})`;
+                const yesRect = btnYes.getBoundingClientRect();
+                const noRect = btnNo.getBoundingClientRect();
+                btnYes.style.transform = `translateX(${(((noRect.left + noRect.width / 2) - (yesRect.left + yesRect.width / 2)) / 2) * (clickCount / maxClicks)}px)`;
+            }
+        });
+        btnYes.addEventListener('click', () => {
+            gameWindow.classList.add('shrink-away');
+            setTimeout(() => {
+                gameWindow.style.display = 'none';
+                loadingScreen.classList.add('active');
+                setTimeout(() => {
+                    loadingScreen.classList.remove('active');
+                    loadingScreen.classList.add('shrink-away');
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                        musicWindow.classList.add('pop-open');
+                    }, 300);
+                }, 1800);
+            }, 300);
+        });
+        function moveToTopLeftCorner() {
+            if (musicWindow.classList.contains('slide-to-corner') || musicWindow.classList.contains('is-shunk-mode')) return;
+            musicWindow.classList.add('slide-to-corner');
+            musicWindow.addEventListener('animationend', function handleAnimEnd(e) {
+                if (e.animationName === 'slideAndShrinkToCorner') {
+                    musicWindow.removeEventListener('animationend', handleAnimEnd);
+                    musicWindow.classList.remove('slide-to-corner');
+                    musicWindow.style.removeProperty('top');
+                    musicWindow.style.removeProperty('left');
+                    musicWindow.style.removeProperty('transform');
+                    musicWindow.classList.add('is-shunk-mode');
+                }
+            });
+            setTimeout(() => showQuestionWindow(), 1000);
+        }
+        function showQuestionWindow() {
+            let qIsDraggingH = false, qHOffsetX = 0, qHOffsetY = 0;
+            qWindowHeader.addEventListener('mousedown', (e) => {
+                qIsDraggingH = true;
+                const rect = questionWindow.getBoundingClientRect();
+                qHOffsetX = e.clientX - rect.left;
+                qHOffsetY = e.clientY - rect.top;
+                questionWindow.style.position = 'absolute';
+                questionWindow.style.margin = '0';
+                questionWindow.style.transform = 'none';
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (qIsDraggingH) {
+                    questionWindow.style.left = (e.clientX - qHOffsetX) + 'px';
+                    questionWindow.style.top = (e.clientY - qHOffsetY) + 'px';
+                }
+            });
+            document.addEventListener('mouseup', () => qIsDraggingH = false);
+            renderQuestion(0);
+            questionWindow.classList.add('fade-in');
+        }
+        btnCornerTrigger.addEventListener('click', moveToTopLeftCorner);
+        heartCornerTrigger.addEventListener('click', moveToTopLeftCorner);
+        function updatePlayPauseIcon(isPaused) {
+            if (isPaused) {
+                playIconShape.setAttribute('d', 'M 18 14 L 32 23 L 18 32 Z');
+            } else {
+                playIconShape.setAttribute('d', 'M 16 14 L 20 14 L 20 32 L 16 32 Z M 26 14 L 30 14 L 30 32 L 26 32 Z');
+            }
+        }
+        mediaPlayTrigger.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                updatePlayPauseIcon(false);
+            } else {
+                bgMusic.pause();
+                updatePlayPauseIcon(true);
+            }
+        });
+        btnNext.addEventListener('click', () => {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            bgMusic.src = playlist[currentTrackIndex];
+            bgMusic.play();
+            updatePlayPauseIcon(false);
+        });
+        btnPrev.addEventListener('click', () => {
+            currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+            bgMusic.src = playlist[currentTrackIndex];
+            bgMusic.play();
+            updatePlayPauseIcon(false);
+        });
+        bgMusic.addEventListener('ended', () => {
+            currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+            bgMusic.src = playlist[currentTrackIndex];
+            bgMusic.play();
+        });
+        bgMusic.addEventListener('timeupdate', () => {
+            if (bgMusic.duration) {
+                progressFill.style.width = ((bgMusic.currentTime / bgMusic.duration) * 100) + '%';
+            }
+        });
+        btnResetPink.addEventListener('click', () => location.reload());
+    </script>
+</body>
+</html>
